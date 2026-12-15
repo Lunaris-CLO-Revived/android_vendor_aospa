@@ -63,15 +63,18 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
 DONT_DEXPREOPT_PREBUILTS := true
 
 PRODUCT_DEXPREOPT_SPEED_APPS += \
+    AppLocker \
+    GameSpace \
     Launcher3QuickStep \
-    ParanoidSystemUI
+    Settings \
+    SystemUI
 
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.systemuicompilerfilter=speed
 
 # Display
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    debug.sf.frame_rate_multiple_threshold=60 \
+    debug.sf.frame_rate_multiple_threshold=120 \
     ro.surface_flinger.enable_frame_rate_override=false
 
 # EGL - Blobcache configuration
@@ -84,18 +87,13 @@ PRODUCT_PACKAGES += \
     fsck.exfat \
     mkfs.exfat
 
-# Fonts
-PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,vendor/aospa/fonts/,$(TARGET_COPY_OUT_PRODUCT)/fonts) \
-    vendor/aospa/target/config/fonts_customization.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/fonts_customization.xml
-
 # Gestures
 PRODUCT_PACKAGES += \
     vendor.aospa.power-service
 
 # Google - GMS, Pixel, and Mainline Modules
-$(call inherit-product, vendor/google/gms/config.mk)
-$(call inherit-product, vendor/google/pixel/config.mk)
+$(call inherit-product-if-exists, vendor/google/gms/config.mk)
+$(call inherit-product-if-exists, vendor/google/pixel/config.mk)
 ifneq ($(TARGET_EXCLUDE_GMODULES), true)
 $(call inherit-product-if-exists, vendor/google/modules/build/mainline_modules.mk)
 endif
@@ -136,7 +134,7 @@ $(call inherit-product-if-exists, vendor/aospa/translations/translations.mk)
 # Paranoid Packages
 PRODUCT_PACKAGES += \
     ParanoidPapers \
-    ParanoidSystemUI
+    SystemUI
 
 # Paranoid Hub (OTA)
 ifneq ($(filter STABLE BETA,$(AOSPA_BUILDTYPE)),)
@@ -210,7 +208,16 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 endif
 
 # SEPolicy
+$(call inherit-product-if-exists, device/lineage/sepolicy/common/sepolicy.mk)
 $(call inherit-product, vendor/aospa/sepolicy/sepolicy.mk)
+
+# Lineage SDK
+ifneq ($(TARGET_DISABLE_LINEAGE_SDK), true)
+$(call inherit-product, vendor/aospa/config/lineage_sdk_common.mk)
+endif
+
+# Lunaris Common
+$(call inherit-product, vendor/aospa/config/lunaris.mk)
 
 # Snapdragon Clang
 $(call inherit-product, vendor/qcom/sdclang/config/SnapdragonClang.mk)

@@ -63,3 +63,23 @@ AOSPA_VERSION += $(AOSPA_BUILD)-$(BUILD_DATE)
 
 # Remove unwanted characters for zip naming
 AOSPA_VERSION := $(shell echo -n $(AOSPA_VERSION) | tr -d '[:space:]')
+
+# Lunaris Version
+LUNARIS_VERSION := 1.1
+LUNARIS_BUILD_TYPE ?= Community
+
+ifeq ($(WITH_GMS),true)
+LUNARIS_BUILD_VARIANT := GMS
+else
+LUNARIS_BUILD_VARIANT := VANILLA
+endif
+
+LUNARIS_DISPLAY_VERSION := v$(LUNARIS_VERSION)-$(BUILD_DATE)
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.lunaris.build.version=$(LUNARIS_VERSION) \
+    ro.lunaris.display.version=$(LUNARIS_DISPLAY_VERSION) \
+    ro.lunaris.version=$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR) \
+    ro.lunaris.package.type=$(LUNARIS_BUILD_VARIANT)-$(LUNARIS_BUILD_TYPE) \
+    ro.lunaris.device=$(AOSPA_BUILD) \
+    ro.lineage.device=$(AOSPA_BUILD)
