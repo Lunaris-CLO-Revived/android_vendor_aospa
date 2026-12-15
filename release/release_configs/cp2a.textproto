@@ -1,0 +1,4 @@
+name: "cp2a"
+inherits: "cp1a"
+inherits: "mainline_2026_04"
+aconfig_value_sets: "aconfig_value_set-lunaris-cp2a"
