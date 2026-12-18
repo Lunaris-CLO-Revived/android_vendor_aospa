@@ -15,7 +15,7 @@
 # This is the global AOSPA version flavor that determines the focal point
 # behind our releases. This is bundled alongside $(AOSPA_MINOR_VERSION)
 # and only changes per major Android releases.
-AOSPA_MAJOR_VERSION := calcite
+AOSPA_MAJOR_VERSION := capella
 
 # The version code is the upgradable portion during the cycle of
 # every major Android release. Each version code upgrade indicates
@@ -46,8 +46,8 @@ endif
 # Build Date
 BUILD_DATE := $(shell date -u +%Y%m%d)
 
-# AOSPA Version
-AOSPA_VERSION := $(AOSPA_MAJOR_VERSION)-
+# Lunaris CLO Version
+AOSPA_VERSION := Lunaris-CLO-$(AOSPA_MAJOR_VERSION)-
 AOSPA_DISPLAY_VERSION := $(shell V1=$(AOSPA_MAJOR_VERSION); echo -n $${V1^})
 
 ifeq ($(filter stable,$(AOSPA_BUILD_VARIANT)),)
@@ -74,7 +74,7 @@ else
 LUNARIS_BUILD_VARIANT := VANILLA
 endif
 
-LUNARIS_DISPLAY_VERSION := v$(LUNARIS_VERSION)-$(BUILD_DATE)
+LUNARIS_DISPLAY_VERSION := Lunaris-CLO-$(AOSPA_MAJOR_VERSION)-v$(LUNARIS_VERSION)-$(BUILD_DATE)
 
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.lunaris.build.version=$(LUNARIS_VERSION) \
