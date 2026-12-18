@@ -112,7 +112,7 @@ if [ $AOSPA_VARIANT ]; then
     elif [ "${AOSPA_VARIANT}" = "alpha" ]; then
         export AOSPA_BUILDTYPE=ALPHA
     else
-        echo -e "${CLR_BLD_RED} Unknown AOSPA variant - use alpha, beta or stable${CLR_RST}"
+        echo -e "${CLR_BLD_RED} Unknown Lunaris CLO variant - use alpha, beta or stable${CLR_RST}"
         exit 1
     fi
 fi
@@ -123,7 +123,7 @@ if [ $AOSPA_USER_VERSION ]; then
     if [[ $AOSPA_USER_VERSION =~ ^[0-9]{1,3}(\.[0-9]{1,2})?(\.[0-9]{1,2})?$ ]]; then
         export AOSPA_BUILDVERSION=$AOSPA_USER_VERSION
     else
-        echo -e "${CLR_BLD_RED}Invalid AOSPA version - use any non-negative number${CLR_RST}"
+        echo -e "${CLR_BLD_RED}Invalid Lunaris CLO version - use any non-negative number${CLR_RST}"
         exit 1
     fi
 fi
@@ -174,14 +174,19 @@ fi
 TIME_START=$(date +%s.%N)
 
 # Friendly logging to tell the user everything is working fine is always nice
-echo -e "${CLR_BLD_GRN}Building AOSPA $AOSPA_DISPLAY_VERSION for $DEVICE${CLR_RST}"
+echo -e "${CLR_BLD_GRN}Building Lunaris CLO $AOSPA_DISPLAY_VERSION for $DEVICE${CLR_RST}"
 echo -e "${CLR_GRN}Start time: $(date)${CLR_RST}"
 echo -e ""
 
 # Lunch-time!
 echo -e "${CLR_BLD_BLU}Lunching $DEVICE${CLR_RST} ${CLR_CYA}(Including dependencies sync)${CLR_RST}"
 echo -e ""
-lunch "aospa_$DEVICE-$BUILD_TYPE"
+if [ -f "vendor/aospa/products/$DEVICE/lunaris_$DEVICE.mk" ]; then
+    PRODUCT_PREFIX="lunaris"
+else
+    PRODUCT_PREFIX="aospa"
+fi
+lunch "${PRODUCT_PREFIX}_$DEVICE-$BUILD_TYPE"
 AOSPA_VERSION="$(get_build_var AOSPA_VERSION)"
 TARGET_KERNEL_OUT="$DIR_ROOT/$(get_build_var KERNEL_PREBUILT_DIR)"
 TARGET_KERNEL_VERSION="$(get_build_var TARGET_KERNEL_VERSION)"
@@ -240,7 +245,7 @@ elif [ "${KEY_MAPPINGS}" ]; then
 
     echo -e "${CLR_BLD_BLU}Signing target files apks${CLR_RST}"
     sign_target_files_apks -o -d $KEY_MAPPINGS \
-        "$OUT"/obj/PACKAGING/target_files_intermediates/aospa_$DEVICE-target_files.zip \
+        "$OUT"/obj/PACKAGING/target_files_intermediates/${PRODUCT_PREFIX}_$DEVICE-target_files.zip \
         aospa-$AOSPA_VERSION-signed-target_files.zip
 
     checkExit
@@ -281,14 +286,14 @@ elif [ "$FLAG_IMG_ZIP" = 'y' ]; then
 
     echo -e "${CLR_BLD_BLU}Generating install package${CLR_RST}"
     ota_from_target_files \
-        "$OUT"/obj/PACKAGING/target_files_intermediates/aospa_$DEVICE-target_files.zip \
+        "$OUT"/obj/PACKAGING/target_files_intermediates/${PRODUCT_PREFIX}_$DEVICE-target_files.zip \
         aospa-$AOSPA_VERSION.zip
 
     checkExit
 
     echo -e "${CLR_BLD_BLU}Generating fastboot package${CLR_RST}"
     img_from_target_files \
-        "$OUT"/obj/PACKAGING/target_files_intermediates/aospa_$DEVICE-target_files.zip \
+        "$OUT"/obj/PACKAGING/target_files_intermediates/${PRODUCT_PREFIX}_$DEVICE-target_files.zip \
         aospa-$AOSPA_VERSION-image.zip
 
     checkExit
@@ -298,7 +303,7 @@ else
 
     checkExit
 
-    cp -f $OUT/aospa_$DEVICE-ota.zip $OUT/aospa-$AOSPA_VERSION.zip
+    cp -f $OUT/${PRODUCT_PREFIX}_$DEVICE-ota.zip $OUT/$AOSPA_VERSION.zip
     echo "Package Complete: $OUT/aospa-$AOSPA_VERSION.zip"
 fi
 echo -e ""
