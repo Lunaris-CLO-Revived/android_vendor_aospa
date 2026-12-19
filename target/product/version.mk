@@ -81,5 +81,4 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.lunaris.display.version=$(LUNARIS_DISPLAY_VERSION) \
     ro.lunaris.version=$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR) \
     ro.lunaris.package.type=$(LUNARIS_BUILD_VARIANT)-$(LUNARIS_BUILD_TYPE) \
-    ro.lunaris.device=$(AOSPA_BUILD) \
     ro.lineage.device=$(AOSPA_BUILD)
