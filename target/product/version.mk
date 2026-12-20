@@ -46,6 +46,11 @@ endif
 # Build Date
 BUILD_DATE := $(shell date -u +%Y%m%d)
 
+# Ensure device codename is populated for zip naming and device props
+ifeq ($(AOSPA_BUILD),)
+    AOSPA_BUILD := $(subst lunaris_,,$(subst aospa_,,$(TARGET_PRODUCT)))
+endif
+
 # Lunaris CLO Version
 AOSPA_VERSION := Lunaris-CLO-$(AOSPA_MAJOR_VERSION)-
 AOSPA_DISPLAY_VERSION := $(shell V1=$(AOSPA_MAJOR_VERSION); echo -n $${V1^})
