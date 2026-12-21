@@ -9,6 +9,7 @@ PRODUCT_COPY_FILES += \
 
 # Lineage Platform Library
 PRODUCT_PACKAGES += \
+    LineageSettingsProvider \
     org.lineageos.platform-res \
     org.lineageos.platform
 
