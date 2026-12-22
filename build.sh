@@ -244,7 +244,12 @@ elif [ "${KEY_MAPPINGS}" ]; then
     checkExit
 
     echo -e "${CLR_BLD_BLU}Signing target files apks${CLR_RST}"
+    # Prebuilt RRO overlays installed via prebuilt_overlay are already signed
+    # and aren't listed in apkcerts.txt, so skip re-signing them.
     sign_target_files_apks -o -d $KEY_MAPPINGS \
+        -e aon.frameworkres.overlay.product.apk= \
+        -e OplusAiConfigOverlayCommon.apk= \
+        -e OplusCameraBigBallConfigOverlay.apk= \
         "$OUT"/obj/PACKAGING/target_files_intermediates/${PRODUCT_PREFIX}_$DEVICE-target_files.zip \
         aospa-$AOSPA_VERSION-signed-target_files.zip
 
